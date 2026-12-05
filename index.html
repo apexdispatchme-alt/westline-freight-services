@@ -310,7 +310,7 @@
             <a class="btn" href="tel:+17122088309">Call +1 (712) 208-8309</a>
           </div>
           <form class="quote-card" id="quoteForm" novalidate>
-            <h2>Get a Freight Quote</h2>
+            <h2>Get a Freight Quote from Westline Freight Services</h2>
             <p class="sub">Request a free, no-obligation rate quote — or call us at <a href="tel:+17122088309">+1 (712) 208-8309</a></p>
             <div class="frow">
               <div class="field">
@@ -361,6 +361,12 @@
               <label for="qSmsConsent">
                 <input id="qSmsConsent" name="smsConsent" type="checkbox" />
                 <span>I agree to receive SMS text messages from Westline Freight Services with pickup, delivery, and scheduling updates for my shipment. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is optional and is not a condition of receiving a quote.</span>
+              </label>
+            </div>
+            <div class="field sms-consent">
+              <label for="qTermsConsent">
+                <input id="qTermsConsent" name="termsConsent" type="checkbox" required />
+                <span>I agree to Westline Freight Services LLC's <a href="/terms-and-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</span>
               </label>
             </div>
             <button class="btn" type="submit">Request Quote</button>
@@ -541,7 +547,7 @@
         <div class="wrap doc">
           <a class="backlink" href="#home" data-nav="home">← Back to Home</a>
           <h1>Privacy Policy</h1>
-          <p class="updated">Westline Freight Services LLC &nbsp;•&nbsp; Last updated: December 2, 2026</p>
+          <p class="updated">Westline Freight Services LLC &nbsp;•&nbsp; Last updated: December 5, 2026</p>
           <div class="rule"></div>
 
           <p>This Privacy Policy explains how Westline Freight Services LLC (“Westline,” “we,” “us,” or “our”) collects, uses, and protects information when you visit our website, request a quote, book a shipment, work with us as a carrier, or communicate with us by phone, email, or text message.</p>
@@ -568,9 +574,10 @@
           <p>Westline sends one-to-one text messages to customers and drivers for dispatch coordination — including pickup and delivery scheduling, appointment confirmations, ETAs, and load status updates.</p>
           <ul>
             <li><strong>Opt-in:</strong> You consent to receive text messages only when you check the SMS consent box on our quote form, or when you agree in writing to receive text messages when booking a shipment or accepting a load. Providing your phone number alone does not enroll you in text messages.</li>
-            <li><strong>Message frequency:</strong> Varies by shipment activity.</li>
+            <li><strong>Message frequency:</strong> Messages are sent only about your shipment or load. Most customers receive 2&ndash;8 messages per shipment (quote confirmation, pickup and delivery scheduling, ETAs, and status updates), and typically no more than 10 messages in a month. Message frequency varies with shipment activity.</li>
             <li><strong>Charges:</strong> Message and data rates may apply, depending on your mobile carrier plan.</li>
-            <li><strong>Opt-out:</strong> Reply <strong>STOP</strong> at any time to stop receiving text messages. Reply <strong>HELP</strong> for assistance, or contact us at +1 (712) 208-8309.</li>
+            <li><strong>Opt-out:</strong> Reply <strong>STOP</strong> at any time to stop receiving text messages. After you opt out, you will no longer receive pickup, delivery, or scheduling updates by text; we will contact you by phone or email instead. Reply <strong>HELP</strong> for assistance, or contact us at +1 (712) 208-8309.</li>
+            <li><strong>Opting back in:</strong> To start receiving text messages again after opting out, reply <strong>START</strong>, check the SMS consent box on our quote form again, or email dispatch@westlinefreightservices.com and ask to opt back in.</li>
             <li><strong>No marketing:</strong> Our text messages are transactional and related to your shipment or load. We do not send marketing or promotional text messages.</li>
             <li><strong>No sharing for marketing:</strong> We do not sell, rent, or share your phone number or text-messaging consent with third parties for their marketing purposes. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.</li>
             <li>Mobile carriers are not liable for delayed or undelivered messages.</li>
@@ -616,7 +623,7 @@
         <div class="wrap doc">
           <a class="backlink" href="#home" data-nav="home">← Back to Home</a>
           <h1>Terms &amp; Conditions</h1>
-          <p class="updated">Westline Freight Services LLC &nbsp;•&nbsp; Last updated: December 2, 2026</p>
+          <p class="updated">Westline Freight Services LLC &nbsp;•&nbsp; Last updated: December 5, 2026</p>
           <div class="rule"></div>
 
           <p>These Terms &amp; Conditions (“Terms”) govern your use of the Westline Freight Services LLC (“Westline,” “we,” “us,” or “our”) website and freight brokerage and dispatch services. By using our website or services, you agree to these Terms.</p>
@@ -657,7 +664,7 @@
           </ul>
 
           <h2>7. Text Messaging</h2>
-          <p>You agree to receive one-to-one text messages from Westline about pickup, delivery, and scheduling only when you check the SMS consent box on our quote form, or when you agree in writing to receive text messages when booking a shipment or accepting a load. Providing your phone number alone does not enroll you in text messages. Message frequency varies; message and data rates may apply. Reply STOP to opt out and HELP for help. Consent to receive text messages is optional and is not a condition of receiving a quote or purchasing any service. See our <a href="#privacy" data-nav="privacy">Privacy Policy</a> for details.</p>
+          <p>You agree to receive one-to-one text messages from Westline about pickup, delivery, and scheduling only when you check the SMS consent box on our quote form, or when you agree in writing to receive text messages when booking a shipment or accepting a load. Providing your phone number alone does not enroll you in text messages. Message frequency varies with shipment activity: most customers receive 2&ndash;8 messages per shipment (quote confirmation, pickup and delivery scheduling, ETAs, and status updates), and typically no more than 10 messages in a month. Message and data rates may apply. If you reply STOP to opt out, we will stop sending you text messages &mdash; you will no longer receive pickup, delivery, or scheduling updates by text, and we will contact you by phone or email instead. To start receiving text messages again after opting out, reply START, check the SMS consent box on our quote form again, or email dispatch@westlinefreightservices.com and ask to opt back in. Reply HELP for help. Consent to receive text messages is optional and is not a condition of receiving a quote or purchasing any service. See our <a href="#privacy" data-nav="privacy">Privacy Policy</a> for details.</p>
 
           <h2>8. Website Use</h2>
           <ul>
@@ -807,6 +814,11 @@
         var form = document.getElementById("quoteForm");
         form.addEventListener("submit", function (e) {
           e.preventDefault();
+          if (!document.getElementById("qTermsConsent").checked) {
+            alert("Please agree to our Terms & Conditions and Privacy Policy to request a quote.");
+            document.getElementById("qTermsConsent").focus();
+            return;
+          }
           function v(id) { return document.getElementById(id).value.trim(); }
           var pickup = v("qPickup"), delivery = v("qDelivery");
           var subject = "Freight Quote Request" + (pickup || delivery ? " — " + (pickup || "?") + " to " + (delivery || "?") : "");
@@ -822,7 +834,8 @@
             "Name: " + v("qName"),
             "Phone: " + v("qPhone"),
             "Email: " + v("qEmail"),
-            "SMS Consent: " + (document.getElementById("qSmsConsent").checked ? "Yes" : "No")
+            "SMS Consent: " + (document.getElementById("qSmsConsent").checked ? "Yes" : "No"),
+            "Terms Consent: " + (document.getElementById("qTermsConsent").checked ? "Yes" : "No")
           ];
           var href = "mailto:dispatch@westlinefreightservices.com"
             + "?subject=" + encodeURIComponent(subject)
